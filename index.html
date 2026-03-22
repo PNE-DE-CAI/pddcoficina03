@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada do Professor · Parte III · Avaliar para Replanejar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #212121;
+            line-height: 1.5;
+        }
+
+        :root {
+            --azul-escuro: #0a2f6c;
+            --azul-claro: #eef3fb;
+            --vermelho: #d32f2f;
+            --branco: #ffffff;
+            --preto: #212121;
+            --cinza-borda: #e0e4e9;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        header {
+            background-color: var(--azul-escuro);
+            color: white;
+            padding: 0.6rem 0;
+            border-bottom: 4px solid var(--vermelho);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo img {
+            max-height: 58px;
+            width: auto;
+            display: block;
+            border-radius: 8px;
+            background: white;
+            padding: 4px;
+        }
+
+        .titulo-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .titulo-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--azul-escuro);
+            border-left: 6px solid var(--vermelho);
+            padding-left: 1rem;
+            margin: 2rem 0 1.2rem 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 28px -12px rgba(0,0,0,0.1);
+            border: 1px solid var(--cinza-borda);
+            transition: all 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul-escuro);
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--cinza-borda);
+        }
+        th {
+            background-color: var(--azul-escuro);
+            color: white;
+        }
+
+        .btn {
+            background-color: var(--azul-escuro);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 0.2rem;
+        }
+        .btn:hover {
+            background-color: var(--vermelho);
+        }
+
+        .assessment-builder {
+            background: var(--azul-claro);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .item-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        .item-card {
+            background: white;
+            border: 1px solid var(--cinza-borda);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .item-card.selected {
+            background-color: var(--azul-escuro);
+            color: white;
+            border-color: var(--azul-escuro);
+        }
+        .feedback {
+            margin: 1rem 0;
+            padding: 0.8rem;
+            border-radius: 20px;
+        }
+        footer {
+            background-color: var(--preto);
+            color: #ccc;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .matrix-table { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="Logo SEDUC">
+        </div>
+        <div class="titulo-header">
+            <h1>Jornada do Professor · Parte III</h1>
+            <p>Avaliar para replanejar: Planejamento da verificação de aprendizagens</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Introdução -->
+    <div class="card">
+        <i class="fas fa-chalkboard-user" style="font-size: 2rem; color: var(--vermelho);"></i>
+        <h3>🎯 Objetivo</h3>
+        <p>Utilizar a <strong>Matriz da Prova Paulista</strong> para selecionar habilidades e construir uma avaliação de verificação coerente com o percurso formativo realizado.</p>
+        <p><strong>Etapas:</strong> 1) Definir o que cobrar (habilidades) → 2) Como montar (selecionar itens) → 3) Como cobrar (mediação e aplicação).</p>
+    </div>
+
+    <!-- Matriz da Prova Paulista e Grupos Cognitivos -->
+    <h2>📊 Matriz da Prova Paulista – Grupos Cognitivos</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>Grupo 1 (G1)</h3>
+            <p><strong>Reconhecimento, identificação e compreensão inicial</strong> dos conceitos e procedimentos.</p>
+            <p>Exemplo: Identificar o valor posicional de um algarismo em um número decimal.</p>
+        </div>
+        <div class="card">
+            <h3>Grupo 2 (G2)</h3>
+            <p><strong>Aplicação, comparação, organização de informações</strong> em situações estruturadas.</p>
+            <p>Exemplo: Comparar números decimais e ordená‑los na reta numérica.</p>
+        </div>
+        <div class="card">
+            <h3>Grupo 3 (G3)</h3>
+            <p><strong>Resolução de problemas, análise complexa, tomada de decisão</strong> e mobilização integrada de conhecimentos.</p>
+            <p>Exemplo: Resolver um problema envolvendo operações com decimais e interpretação de resultados.</p>
+        </div>
+    </div>
+
+    <div class="assessment-builder">
+        <h3>📘 Exemplo de organização (8º ano – Números Decimais)</h3>
+        <p>Com base na matriz, selecione itens para compor uma avaliação de verificação.</p>
+        <div class="matrix-table">
+            <table>
+                <thead>
+                    <tr><th>Descritor</th><th>Habilidade</th><th>Grupo</th><th>Aula de referência</th> </tr>
+                </thead>
+                <tbody>
+                    <tr><td>EF08MA12</td><td>Reconhecer o valor posicional de algarismos em números decimais</td><td>G1</td><td>Aula 15 (azul)</td></tr>
+                    <tr><td>EF08MA13</td><td>Comparar e ordenar números decimais utilizando a reta numérica</td><td>G2</td><td>Aula 19 (amarelo)</td></tr>
+                    <tr><td>EF08MA14</td><td>Resolver problemas envolvendo adição e subtração de números decimais</td><td>G2</td><td>Aula 20 (verde)</td></tr>
+                    <tr><td>EF08MA15</td><td>Resolver problemas com múltiplas operações e interpretação de contexto</td><td>G3</td><td>Aula 22 (roxo)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Atividade interativa: Construir a avaliação -->
+    <h2>✏️ Atividade: Monte sua avaliação</h2>
+    <p>Selecione os itens que farão parte da sua verificação de aprendizagem. Tente equilibrar os grupos cognitivos e cobrir as habilidades essenciais.</p>
+    <div class="assessment-builder" id="builderContainer">
+        <div class="item-selector" id="itemList"></div>
+        <div id="selectedItems"></div>
+        <button id="checkAssessment" class="btn">✅ Verificar minha avaliação</button>
+        <div id="builderFeedback" class="feedback" style="display:none;"></div>
+        <button id="resetBuilder" class="btn">🔄 Limpar seleção</button>
+    </div>
+
+    <!-- Etapas de planejamento (O que cobrar, Como montar, Como cobrar) -->
+    <h2>📌 Planejamento da avaliação: três dimensões</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>1. O que cobrar</h3>
+            <p>Selecione as <strong>Aprendizagens Essenciais (AEs)</strong> do bloco e os descritores alinhados. Use a matriz para garantir coerência com o que foi ensinado.</p>
+            <p><em>Exemplo:</em> 8º ano – AEs sobre números decimais: composição, comparação, operações.</p>
+        </div>
+        <div class="card">
+            <h3>2. Como montar</h3>
+            <p>Escolha questões com diferentes níveis de complexidade (G1, G2, G3). Varie o formato: situações‑problema, exercícios de aplicação, questões conceituais.</p>
+            <p><em>Exemplo:</em> Aula 15 (azul) para G1; aula 19 (amarelo) para G2; aula 20 (verde) para G3.</p>
+        </div>
+        <div class="card">
+            <h3>3. Como cobrar</h3>
+            <p>Defina a mediação didática durante a aplicação: instruções claras, tempo adequado, apoio a estudantes com necessidades especiais, devolutiva formativa.</p>
+            <p><em>Exemplo:</em> Após a prova, promova uma correção comentada coletiva.</p>
+        </div>
+    </div>
+
+    <!-- Exercício de reflexão -->
+    <div class="card">
+        <h3>💡 Reflexão (baseada no documento)</h3>
+        <p>“Se planejamos e adaptamos o bloco com base no perfil da turma, o que precisa orientar agora a construção da avaliação?”</p>
+        <p>Resposta: A avaliação deve espelhar as prioridades definidas no planejamento, utilizando a matriz como referência para garantir que os itens estejam alinhados às habilidades trabalhadas e ao nível de complexidade esperado.</p>
+        <button id="showReflection" class="btn">Ver resposta</button>
+    </div>
+
+    <!-- Links para recursos -->
+    <div class="callout" style="background: var(--azul-claro); border-left:5px solid var(--azul-escuro); padding:1rem; border-radius:16px;">
+        <i class="fas fa-link"></i> <strong>Recursos complementares:</strong><br>
+        <a href="#" class="btn" style="background: #6c757d;" onclick="alert('Guia do Currículo Priorizado disponível no repositório')">Guia do Currículo Priorizado</a>
+        <a href="#" class="btn" style="background: #6c757d;" onclick="alert('Matriz da Prova Paulista – acesso via link')">Matriz da Prova Paulista</a>
+        <a href="#" class="btn" style="background: #6c757d;" onclick="alert('Drive de Avaliação: bit.ly/avaliacao-sp26')">Drive de Avaliação</a>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>Baseado no documento oficial – Formação Matemática 2026 | Diretoria de Ensino Caieiras</p>
+        <p>Simulação interativa: uso da Matriz da Prova Paulista para construção de avaliações.</p>
+    </div>
+</footer>
+
+<script>
+    // Itens simulados para a atividade de montar avaliação
+    const assessmentItems = [
+        { id: 1, descritor: "EF08MA12", texto: "Qual é o valor posicional do algarismo 5 no número 12,53?", grupo: "G1", aula: "15 (azul)" },
+        { id: 2, descritor: "EF08MA12", texto: "Escreva o número 0,25 por extenso em décimos.", grupo: "G1", aula: "15 (azul)" },
+        { id: 3, descritor: "EF08MA13", texto: "Ordene os números 0,7; 0,07; 0,77 em ordem crescente.", grupo: "G2", aula: "19 (amarelo)" },
+        { id: 4, descritor: "EF08MA13", texto: "Localize na reta numérica os números 1,2; 1,02; 1,22.", grupo: "G2", aula: "19 (amarelo)" },
+        { id: 5, descritor: "EF08MA14", texto: "Maria comprou 2,5 kg de arroz e 1,75 kg de feijão. Quantos quilos ela comprou ao todo?", grupo: "G2", aula: "20 (verde)" },
+        { id: 6, descritor: "EF08MA14", texto: "Um produto custava R$ 12,80 e sofreu um desconto de R$ 2,35. Qual o novo preço?", grupo: "G2", aula: "20 (verde)" },
+        { id: 7, descritor: "EF08MA15", texto: "João tinha R$ 50,00. Gastou 2/5 em lanche e depois pagou R$ 12,50 pelo transporte. Quanto sobrou? (resolva com decimais)", grupo: "G3", aula: "22 (roxo)" },
+        { id: 8, descritor: "EF08MA15", texto: "Uma torneira despeja 0,25 litros por segundo. Em 3,5 minutos, quantos litros terão sido despejados?", grupo: "G3", aula: "22 (roxo)" }
+    ];
+
+    let selectedItems = [];
+
+    function renderItemSelector() {
+        const container = document.getElementById('itemList');
+        container.innerHTML = '';
+        assessmentItems.forEach(item => {
+            const isSelected = selectedItems.some(s => s.id === item.id);
+            const div = document.createElement('div');
+            div.className = 'item-card';
+            div.style.display = 'inline-block';
+            div.style.margin = '0.2rem';
+            div.style.padding = '0.3rem 0.8rem';
+            if (isSelected) div.classList.add('selected');
+            div.innerHTML = `<strong>${item.descritor}</strong> (${item.grupo}) – ${item.texto.substring(0, 40)}...`;
+            div.onclick = () => toggleItem(item);
+            container.appendChild(div);
+        });
+        updateSelectedDisplay();
+    }
+
+    function toggleItem(item) {
+        const index = selectedItems.findIndex(i => i.id === item.id);
+        if (index === -1) {
+            selectedItems.push(item);
+        } else {
+            selectedItems.splice(index, 1);
+        }
+        renderItemSelector();
+    }
+
+    function updateSelectedDisplay() {
+        const container = document.getElementById('selectedItems');
+        if (selectedItems.length === 0) {
+            container.innerHTML = '<p><em>Nenhum item selecionado ainda.</em></p>';
+            return;
+        }
+        let html = '<h4>Itens selecionados:</h4><ul>';
+        selectedItems.forEach(item => {
+            html += `<li><strong>${item.descritor}</strong> (${item.grupo}) – ${item.texto} <em>(Aula ${item.aula})</em></li>`;
+        });
+        html += '</ul>';
+        container.innerHTML = html;
+    }
+
+    function checkAssessment() {
+        const feedbackDiv = document.getElementById('builderFeedback');
+        if (selectedItems.length === 0) {
+            feedbackDiv.innerHTML = '<span style="color:orange;">❓ Selecione ao menos um item para compor sua avaliação.</span>';
+            feedbackDiv.style.display = 'block';
+            return;
+        }
+        const countG1 = selectedItems.filter(i => i.grupo === 'G1').length;
+        const countG2 = selectedItems.filter(i => i.grupo === 'G2').length;
+        const countG3 = selectedItems.filter(i => i.grupo === 'G3').length;
+        let message = `<strong>✅ Avaliação composta com ${selectedItems.length} itens:</strong><br>`;
+        message += `Grupo 1 (G1): ${countG1} itens | Grupo 2 (G2): ${countG2} itens | Grupo 3 (G3): ${countG3} itens.<br>`;
+        if (countG1 === 0 || countG2 === 0 || countG3 === 0) {
+            message += `<span style="color:orange;">⚠️ Recomenda-se incluir itens dos três grupos para avaliar diferentes níveis de complexidade.</span>`;
+        } else {
+            message += `<span style="color:green;">🎯 Ótimo! A avaliação contempla diferentes níveis cognitivos.</span>`;
+        }
+        message += `<br><br><strong>Como cobrar:</strong> Oriente os estudantes sobre o tempo, leia os enunciados em voz alta se necessário, e depois faça uma devolutiva coletiva destacando os erros mais comuns.`;
+        feedbackDiv.innerHTML = message;
+        feedbackDiv.style.display = 'block';
+    }
+
+    function resetBuilder() {
+        selectedItems = [];
+        renderItemSelector();
+        document.getElementById('builderFeedback').style.display = 'none';
+    }
+
+    document.getElementById('checkAssessment').addEventListener('click', checkAssessment);
+    document.getElementById('resetBuilder').addEventListener('click', resetBuilder);
+    document.getElementById('showReflection').addEventListener('click', () => {
+        alert("A avaliação deve ser coerente com o que foi ensinado. Use a Matriz da Prova Paulista para selecionar itens alinhados aos descritores e aos grupos cognitivos, garantindo que os estudantes sejam avaliados de forma justa e que os resultados orientem o replanejamento.");
+    });
+
+    renderItemSelector();
+</script>
+</body>
+</html>
